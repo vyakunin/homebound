@@ -8,13 +8,11 @@ Cursor rules: `.claude/rules/`. See `rules_management.md` for the layout.
 
 ---
 
-## Rule: Only Commit When Explicitly Asked (with Deploy Exception)
+## Rule: Commit and Push Each Completed Task
 
-**NEVER auto-commit. Wait for words like "commit", "push", "save to git".**
+When a unit of work is finished and `bazel test //tests:all` is green, commit and push it without waiting to be asked. "Don't commit yet" from the user suspends this until they lift it.
 
-Phrases like "create a file", "looks good", or "task complete" do NOT mean commit.
-
-**Deploy exception:** when the user asks to "deploy", commit and push without a separate ask. Deploying implies the code must be in the repo.
+A finished task leaves `git status --porcelain` empty: every new file is committed (one-offs in `scripts/oneoff/`), gitignored, or deleted.
 
 ---
 
